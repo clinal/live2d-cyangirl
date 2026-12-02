@@ -1,0 +1,131 @@
+{
+  "Version": 3,
+  "FileReferences": {
+    "Moc": "cyangirl.moc3",
+    "Textures": [
+      "textures/000_tex_00_hair_back.webp",
+      "textures/001_tex_05_torso.webp",
+      "textures/002_tex_10_face_base.webp",
+      "textures/003_tex_11_eye_white_l.webp",
+      "textures/004_tex_12_eye_white_r.webp",
+      "textures/005_tex_20_mouth.webp",
+      "textures/006_tex_20_mouth_cavity.webp",
+      "textures/007_tex_40_hair_front_l.webp",
+      "textures/008_tex_40_hair_front_r.webp",
+      "textures/009_tex_50_accessory.webp"
+    ],
+    "DisplayInfo": "cyangirl.cdi3.json",
+    "Motions": {
+      "Idle": [
+        {
+          "File": "cyangirl.idle.motion3.json"
+        }
+      ],
+      "Smile": [
+        {
+          "File": "cyangirl.smile.motion3.json"
+        },
+        {
+          "File": "cyangirl.smile.motion3.json"
+        }
+      ],
+      "Surprise": [
+        {
+          "File": "cyangirl.surprise.motion3.json"
+        }
+      ],
+      "Sad": [
+        {
+          "File": "cyangirl.sad.motion3.json"
+        }
+      ],
+      "Angry": [
+        {
+          "File": "cyangirl.angry.motion3.json"
+        }
+      ],
+      "Shy": [
+        {
+          "File": "cyangirl.shy.motion3.json"
+        }
+      ],
+      "Head_yaw": [
+        {
+          "File": "cyangirl.head_yaw.motion3.json"
+        }
+      ],
+      "Head_pitch": [
+        {
+          "File": "cyangirl.head_pitch.motion3.json"
+        }
+      ],
+      "Head_roll": [
+        {
+          "File": "cyangirl.head_roll.motion3.json"
+        }
+      ],
+      "Head_shake": [
+        {
+          "File": "cyangirl.head_shake.motion3.json"
+        }
+      ],
+      "Body_sway": [
+        {
+          "File": "cyangirl.body_sway.motion3.json"
+        }
+      ],
+      "Body_bow": [
+        {
+          "File": "cyangirl.body_bow.motion3.json"
+        }
+      ],
+      "Talk": [
+        {
+          "File": "cyangirl.talk.motion3.json"
+        }
+      ],
+      "Smirk": [
+        {
+          "File": "cyangirl.smirk.motion3.json"
+        }
+      ],
+      "Blink": [
+        {
+          "File": "cyangirl.blink.motion3.json"
+        }
+      ],
+      "Sweep": [
+        {
+          "File": "cyangirl.sweep.motion3.json"
+        }
+      ]
+    }
+  },
+  "Groups": [
+    {
+      "Target": "Parameter",
+      "Name": "EyeBlink",
+      "Ids": [
+        "ParamEyeLOpen",
+        "ParamEyeROpen"
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Name": "LipSync",
+      "Ids": [
+        "ParamMouthOpenY"
+      ]
+    }
+  ],
+  "HitAreas": [
+    {
+      "Id": "05_torso",
+      "Name": "Body"
+    },
+    {
+      "Id": "10_face_base",
+      "Name": "Head"
+    }
+  ]
+}

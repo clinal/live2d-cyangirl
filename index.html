@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live2D 模型预览 · 青蓝少女</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; overflow: hidden; font-family: -apple-system, "Noto Sans SC", system-ui, sans-serif; }
+  body { background: radial-gradient(circle at 50% 30%, #8fe6f2 0%, #3d7fa8 45%, #14202e 100%); }
+  body[data-bg="dark"] { background: #10151c; }
+  body[data-bg="light"] { background: #eef3f8; }
+  body[data-bg="chroma"] { background: #00ff00; }
+  body[data-bg="checker"] {
+    background-color: #2a323d;
+    background-image: linear-gradient(45deg, #222a33 25%, transparent 25%, transparent 75%, #222a33 75%),
+                      linear-gradient(45deg, #222a33 25%, transparent 25%, transparent 75%, #222a33 75%);
+    background-size: 28px 28px; background-position: 0 0, 14px 14px;
+  }
+  #stage { position: fixed; inset: 0; }
+  canvas { display: block; cursor: crosshair; touch-action: none; }
+  #hud {
+    position: fixed; top: 14px; left: 14px; width: 272px; padding: 14px 16px 12px;
+    background: rgba(14, 20, 28, .8); backdrop-filter: blur(10px);
+    border: 1px solid rgba(140, 200, 230, .18); border-radius: 14px;
+    font-size: 12px; line-height: 1.45; user-select: none; color: #dfe8f2;
+    box-shadow: 0 10px 30px rgba(0,0,0,.35); transition: opacity .2s, transform .2s;
+  }
+  #hud.hidden { opacity: 0; pointer-events: none; transform: translateY(-6px); }
+  #hud h1 { margin: 0 0 2px; font-size: 13px; font-weight: 650; }
+  #hud .sub { color: #7d93a8; font-size: 11px; margin-bottom: 10px; }
+  .row { display: flex; align-items: center; gap: 8px; margin: 7px 0; }
+  .row label { flex: 0 0 72px; color: #9fb3c6; font-size: 11px; }
+  .row input[type=range] { flex: 1; accent-color: #57cfe0; height: 3px; }
+  .row .val { width: 36px; text-align: right; color: #6f869b; font-variant-numeric: tabular-nums; font-size: 10px; }
+  .btns { display: flex; gap: 6px; margin-top: 10px; flex-wrap: wrap; }
+  button {
+    flex: 1; min-width: 56px; padding: 6px 8px; font-size: 11px; color: #cfe4f2; cursor: pointer;
+    background: rgba(90, 150, 190, .16); border: 1px solid rgba(120, 190, 220, .28); border-radius: 8px;
+  }
+  button:hover { background: rgba(100, 190, 220, .26); }
+  button.on { background: rgba(70, 210, 225, .32); border-color: rgba(90, 235, 250, .6); color: #eaffff; }
+  select { width: 100%; margin-top: 8px; padding: 5px 6px; font-size: 11px; color: #cfe4f2;
+    background: rgba(90,150,190,.14); border: 1px solid rgba(120,190,220,.28); border-radius: 8px; }
+  #meter { height: 3px; border-radius: 2px; background: rgba(120,180,210,.18); overflow: hidden; margin-top: 6px; }
+  #meter i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #4fd1c5, #7ee8fa); }
+  #hint { position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%); font-size: 11px;
+    color: #cfe0ee; background: rgba(14,20,28,.55); padding: 5px 12px; border-radius: 20px; }
+  #fps { position: fixed; top: 14px; right: 16px; font-size: 10px; color: #5c7186; font-variant-numeric: tabular-nums; }
+  .kbd { padding: 1px 5px; border: 1px solid rgba(140,200,230,.25); border-radius: 4px; font-size: 10px; }
+</style>
+</head>
+<body data-bg="gradient">
+<div id="stage"><canvas id="cv"></canvas></div>
+
+<div id="hud">
+  <h1>Live2D 预览</h1>
+  <div class="sub">真实 .moc3 · Cubism Core 渲染</div>
+  <div class="row"><label>头部 X</label><input id="angleX" type="range" min="-30" max="30" value="0"><span class="val" id="angleXv">0</span></div>
+  <div class="row"><label>头部 Y</label><input id="angleY" type="range" min="-30" max="30" value="0"><span class="val" id="angleYv">0</span></div>
+  <div class="row"><label>头部 Z</label><input id="angleZ" type="range" min="-30" max="30" value="0"><span class="val" id="angleZv">0</span></div>
+  <div class="row"><label>身体</label><input id="bodyAngleX" type="range" min="-30" max="30" value="0"><span class="val" id="bodyAngleXv">0</span></div>
+  <div class="row"><label>张口</label><input id="mouthOpen" type="range" min="0" max="1" step="0.01" value="0"><span class="val" id="mouthOpenv">0</span></div>
+  <div class="row"><label>睁眼</label><input id="eyeOpen" type="range" min="0" max="1" step="0.01" value="1"><span class="val" id="eyeOpenv">1</span></div>
+  <div id="meter"><i></i></div>
+  <div class="btns">
+    <button id="look" class="on">跟随鼠标</button>
+    <button id="mic">麦克风口型</button>
+    <button id="shot">截图</button>
+    <button id="pan">隐藏面板</button>
+  </div>
+  <select id="bgsel">
+    <option value="gradient">背景：渐变</option>
+    <option value="checker">背景：透明棋盘</option>
+    <option value="chroma">背景：绿幕</option>
+    <option value="dark">背景：深色</option>
+    <option value="light">背景：浅色</option>
+    <option value="none">背景：透明</option>
+  </select>
+</div>
+<div id="fps"></div>
+<div id="hint"><span class="kbd">H</span> 面板 · <span class="kbd">B</span> 眨眼 · <span class="kbd">M</span> 麦克风 · 鼠标移动转头</div>
+
+<script src="./vendor/live2dcubismcore.min.js"></script>
+<script src="./vendor/pixi.min.js"></script>
+<script src="./vendor/cubism4.min.js"></script>
+<script type="module" src="./viewer.js"></script>
+</body>
+</html>

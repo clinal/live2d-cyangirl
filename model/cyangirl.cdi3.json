@@ -1,0 +1,109 @@
+{
+  "Version": 3,
+  "Parameters": [
+    {
+      "Id": "ParamEyeLOpen",
+      "GroupId": "Eyes",
+      "Name": "Eye Open L"
+    },
+    {
+      "Id": "ParamEyeROpen",
+      "GroupId": "Eyes",
+      "Name": "Eye Open R"
+    },
+    {
+      "Id": "ParamMouthOpenY",
+      "GroupId": "Mouth",
+      "Name": "Mouth Open"
+    },
+    {
+      "Id": "ParamMouthForm",
+      "GroupId": "Mouth",
+      "Name": "Mouth Form"
+    },
+    {
+      "Id": "ParamAngleX",
+      "GroupId": "Head",
+      "Name": "Angle X"
+    },
+    {
+      "Id": "ParamAngleY",
+      "GroupId": "Head",
+      "Name": "Angle Y"
+    },
+    {
+      "Id": "ParamAngleZ",
+      "GroupId": "Head",
+      "Name": "Angle Z"
+    },
+    {
+      "Id": "ParamBreath",
+      "GroupId": "Body",
+      "Name": "Breath"
+    }
+  ],
+  "ParameterGroups": [
+    {
+      "Id": "Head",
+      "GroupId": "",
+      "Name": "Head"
+    },
+    {
+      "Id": "Eyes",
+      "GroupId": "",
+      "Name": "Eyes"
+    },
+    {
+      "Id": "Mouth",
+      "GroupId": "",
+      "Name": "Mouth"
+    },
+    {
+      "Id": "Body",
+      "GroupId": "",
+      "Name": "Body"
+    }
+  ],
+  "Parts": [
+    {
+      "Id": "00_hair_back",
+      "Name": "Hair Back"
+    },
+    {
+      "Id": "05_torso",
+      "Name": "Torso"
+    },
+    {
+      "Id": "10_face_base",
+      "Name": "Face Base"
+    },
+    {
+      "Id": "11_eye_white_l",
+      "Name": "Eye White L"
+    },
+    {
+      "Id": "12_eye_white_r",
+      "Name": "Eye White R"
+    },
+    {
+      "Id": "20_mouth",
+      "Name": "Mouth"
+    },
+    {
+      "Id": "20_mouth_cavity",
+      "Name": "Mouth Cavity"
+    },
+    {
+      "Id": "40_hair_front_l",
+      "Name": "Hair Front"
+    },
+    {
+      "Id": "40_hair_front_r",
+      "Name": "Hair Front"
+    },
+    {
+      "Id": "50_accessory",
+      "Name": "Accessory"
+    }
+  ]
+}
