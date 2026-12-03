@@ -47,11 +47,6 @@
       "Name": "Hair Front"
     },
     {
-      "Id": "ParamHairFront2",
-      "GroupId": "",
-      "Name": "ParamHairFront2"
-    },
-    {
       "Id": "ParamHairBack",
       "GroupId": "Physics",
       "Name": "Hair Back"
@@ -60,21 +55,6 @@
       "Id": "ParamHairBack2",
       "GroupId": "",
       "Name": "ParamHairBack2"
-    },
-    {
-      "Id": "ParamHairBack3",
-      "GroupId": "",
-      "Name": "ParamHairBack3"
-    },
-    {
-      "Id": "ParamHairBack4",
-      "GroupId": "",
-      "Name": "ParamHairBack4"
-    },
-    {
-      "Id": "ParamHairBack5",
-      "GroupId": "",
-      "Name": "ParamHairBack5"
     },
     {
       "Id": "ParamHairFrontV",
@@ -220,7 +200,7 @@
       "Name": "Accessory"
     },
     {
-      "Id": "25_static",
+      "Id": "20_hat",
       "Name": "Accessory"
     },
     {
