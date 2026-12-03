@@ -47,6 +47,11 @@
       "Name": "Hair Front"
     },
     {
+      "Id": "ParamHairFront2",
+      "GroupId": "",
+      "Name": "ParamHairFront2"
+    },
+    {
       "Id": "ParamHairBack",
       "GroupId": "Physics",
       "Name": "Hair Back"
@@ -131,11 +136,19 @@
       "Name": "Ear L"
     },
     {
+      "Id": "04_ear_r",
+      "Name": "Ear R"
+    },
+    {
       "Id": "05_face_base",
       "Name": "Face Base"
     },
     {
-      "Id": "5_blush",
+      "Id": "06_blush_l",
+      "Name": "Blush"
+    },
+    {
+      "Id": "06_blush_r",
       "Name": "Blush"
     },
     {
