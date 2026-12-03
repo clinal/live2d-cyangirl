@@ -1,4 +1,4 @@
-<!doctype html><meta charset="utf-8"><body style="background:#111;color:#0f0;font:14px monospace">
+<!doctype html><meta charset="utf-8"><body style="background:#111;color:#0f0;font:13px monospace">
 <canvas id="cv"></canvas><pre id="out">loading</pre>
 <script src="./vendor/live2dcubismcore.min.js"></script>
 <script src="./vendor/pixi.min.js"></script>
@@ -7,24 +7,31 @@
 (async () => {
   const out = document.getElementById('out');
   try {
-    const app = new PIXI.Application({ view: document.getElementById('cv'), width: 760, height: 900, backgroundAlpha: 0 });
-    const model = await PIXI.live2d.Live2DModel.from('./model/cyangirl.model3.json');
+    const app = new PIXI.Application({ view: document.getElementById('cv'), width: 700, height: 800, backgroundAlpha: 0 });
+    const model = await PIXI.live2d.Live2DModel.from('./model/cyangirl.model3.json', { autoInteract: false });
     app.stage.addChild(model);
     const core = model.internalModel.coreModel;
+    let forced = null;
+    model.internalModel.on('beforeModelUpdate', () => {
+      if (forced === null) return;
+      try {
+        core.setParameterValueById('ParamEyeLOpen', forced);
+        core.setParameterValueById('ParamEyeROpen', forced);
+      } catch (e) {}
+    });
+    const parts = ['09_eye_white_l','10_eye_white_r','11_eye_l','11_eye_closed_l','12_eye_r','12_eye_closed_r','13_pupil_l','14_pupil_r','07_mouth','7_mouth_cavity','05_face_base'];
     const lines = [];
-    try { lines.push('ids: ' + (core._model?.parts?.ids || []).join(',')); } catch (e) { lines.push('ids err ' + e); }
-    const parts = ['09_eye_white_l','10_eye_white_r','11_eye_l','11_eye_closed_l','12_eye_r','12_eye_closed_r','13_pupil_l','14_pupil_r','07_mouth','7_mouth_cavity','00_base','05_face_base'];
-    const set = (id, v) => { try { core.setParameterValueById(id, v); } catch (e) {} };
-    for (const [label, fn] of [['rest', () => {}], ['eye0', () => { set('ParamEyeLOpen',0); set('ParamEyeROpen',0); }]]) {
-      fn();
-      model.internalModel.update(0);
-      app.renderer.render(app.stage);
+    const sample = label => {
+      lines.push('--- ' + label);
       for (const p of parts) {
-        let a = 'n/a';
+        let a;
         try { a = core.getPartOpacityById(p).toFixed(3); } catch (e) { a = 'err'; }
-        lines.push(label + ' ' + p + ' = ' + a);
+        lines.push(p + ' = ' + a);
       }
-    }
+    };
+    await new Promise(r => setTimeout(r, 800)); sample('rest');
+    forced = 0;
+    await new Promise(r => setTimeout(r, 800)); sample('eye0');
     out.textContent = lines.join('\n');
   } catch (e) { out.textContent = 'ERR ' + (e && e.stack || e); }
 })();
