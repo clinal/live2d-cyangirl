@@ -13,7 +13,11 @@ const app = new PIXI.Application({
   powerPreference: 'high-performance',
 });
 
-const model = await PIXI.live2d.Live2DModel.from('./model/cyangirl.model3.json?v=1796296356', { autoInteract: false });
+// model id comes from ?id=; the manifest lists what is available
+const manifest = await (await fetch('./models.json?v=1796308659')).json();
+const wantId = q.get('id');
+const entry = manifest.find(m => m.id === wantId) || manifest[0];
+const model = await PIXI.live2d.Live2DModel.from(`./models/${entry.id}/${entry.file}`, { autoInteract: false });
 app.stage.addChild(model);
 window.__model = model;
 const core = model.internalModel.coreModel;
@@ -187,6 +191,22 @@ window.addEventListener('keydown', e => {
 if (q.has('bg')) { document.body.dataset.bg = q.get('bg'); $('bgsel').value = q.get('bg'); }
 if (q.get('ui') === '0') { $('hud').style.display = 'none'; $('hint').style.display = 'none'; }
 if (still) $('auto').classList.remove('on');
+
+// ---------------------------------------------------------------- model picker
+const sel = $('modelsel');
+if (sel) {
+  for (const m of manifest) {
+    const o = document.createElement('option');
+    o.value = m.id; o.textContent = m.id;
+    if (m.id === entry.id) o.selected = true;
+    sel.appendChild(o);
+  }
+  sel.addEventListener('change', e => {
+    const u = new URL(location.href);
+    u.searchParams.set('id', e.target.value);
+    location.href = u.toString();
+  });
+}
 
 // ---------------------------------------------------------------- loop
 let last = performance.now(), acc = 0, frames = 0;
