@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>probe</title>
+<style>html,body{margin:0;height:100%;background:#eef3f8;overflow:hidden}canvas{display:block}</style></head>
+<body>
+<canvas id="cv"></canvas>
+<script src="./vendor/live2dcubismcore.min.js"></script>
+<script src="./vendor/pixi.min.js"></script>
+<script src="./vendor/cubism4.min.js"></script>
+<script type="module">
+const q = new URLSearchParams(location.search);
+const id = q.get('id') || '1';
+const app = new PIXI.Application({ view: document.getElementById('cv'), width: 900, height: 900,
+  backgroundAlpha: 0, antialias: true, autoDensity: true, resolution: 1 });
+const man = await (await fetch('./models.json')).json();
+const entry = man.find(m => m.id === id) || man[0];
+const model = await PIXI.live2d.Live2DModel.from(`./models/${entry.id}/${entry.file}`, { autoInteract: false });
+app.stage.addChild(model);
+model.internalModel.motionManager.stopAllMotions?.();
+const core = model.internalModel.coreModel;
+const s = Math.min(app.screen.width / model.width, app.screen.height / model.height);
+model.scale.set(s);
+model.x = (app.screen.width - model.width * s) / 2;
+model.y = app.screen.height - model.height * s;
+const num = (k, d) => q.has(k) ? +q.get(k) : d;
+const P = {
+  ParamAngleX: num('px', 0) * 30, ParamAngleY: num('py', 0) * 30, ParamAngleZ: num('pz', 0) * 30,
+  ParamEyeLOpen: num('eye', 1), ParamEyeROpen: num('eye', 1),
+  ParamMouthOpenY: num('mouth', 0), ParamEyeBallX: num('gx', 0), ParamEyeBallY: num('gy', 0),
+  ParamBrowLY: num('brow', 0), ParamBrowRY: num('brow', 0),
+  ParamHairFront: num('hf', 0), ParamHairBack: num('hb', 0), ParamHairBack2: num('hb2', 0),
+};
+model.internalModel.on('beforeModelUpdate', () => {
+  for (const [k, v] of Object.entries(P)) { try { core.setParameterValueById(k, v); } catch (e) {} }
+});
+let n = 0;
+app.ticker.add(() => { if (++n === 8) document.title = 'READY'; });
+</script>
+</body></html>

@@ -14,7 +14,7 @@ const app = new PIXI.Application({
 });
 
 // model id comes from ?id=; the manifest lists what is available
-const manifest = await (await fetch('./models.json?v=1796322018')).json();
+const manifest = await (await fetch('./models.json?v=1796327746')).json();
 const wantId = q.get('id');
 const entry = manifest.find(m => m.id === wantId) || manifest[0];
 const model = await PIXI.live2d.Live2DModel.from(`./models/${entry.id}/${entry.file}`, { autoInteract: false });
@@ -106,13 +106,29 @@ function stepGaze(dt, t) {
 
 // head angles: idle sway plus pointer follow (models without ParamAngle* just ignore this)
 const head = { x: 0, y: 0, z: 0, tx: 0, ty: 0, last: 0 };
+// The head only ever turns a little: a single-view drawing has no turn art, so a big angle slides the
+// head off the neck. Pointer influence is measured from the model itself (not the window), softly
+// saturated (tanh) so a pointer parked in a screen corner asks for the limit, never for more.
+const HEAD_MAX_YAW = 8, HEAD_MAX_PITCH = 5, HEAD_SWAY_YAW = 3.5, HEAD_SWAY_PITCH = 2;
+function headTargets(clientX, clientY) {
+  const cx = model.x + model.width * model.scale.x * 0.5;
+  const cy = model.y + model.height * model.scale.y * 0.32;
+  const halfW = Math.max(1, model.width * model.scale.x * 0.5);
+  const halfH = Math.max(1, model.height * model.scale.y * 0.5);
+  const dz = v => (Math.abs(v) < 0.06 ? 0 : v);              // dead zone around the face
+  const sat = v => Math.tanh(v * 1.1);                        // |sat| < 1 for every input
+  return [sat(dz((clientX - cx) / halfW)) * HEAD_MAX_YAW,
+          sat(dz((clientY - cy) / halfH)) * HEAD_MAX_PITCH];
+}
 if (!still) {
   window.addEventListener('pointermove', e => {
-    const nx = (e.clientX / innerWidth) * 2 - 1;
-    const ny = (e.clientY / innerHeight) * 2 - 1;
-    head.tx = Math.max(-1, Math.min(1, nx)) * 22;
-    head.ty = Math.max(-1, Math.min(1, ny)) * 14;
+    const [yaw, pitch] = headTargets(e.clientX, e.clientY);
+    head.tx = yaw; head.ty = pitch;
   }, { passive: true });
+  const release = () => { head.tx = 0; head.ty = 0; };
+  window.addEventListener('pointerleave', release, { passive: true });
+  window.addEventListener('pointerout', e => { if (!e.relatedTarget) release(); }, { passive: true });
+  window.addEventListener('blur', release);
 }
 function stepHead(t) {
   const now = performance.now() / 1000;
@@ -120,9 +136,9 @@ function stepHead(t) {
   head.last = now;
   const idle = (still || !S.auto) ? 0.25 : 1;
   const k = 1 - Math.exp(-dt * 5.5);
-  head.x = lerp(head.x, head.tx * idle + Math.sin(t * 0.31) * 6.5 * idle, k);
-  head.y = lerp(head.y, head.ty * idle + Math.sin(t * 0.43 + 1.7) * 3.2 * idle, k);
-  head.z = lerp(head.z, Math.sin(t * 0.27 + 0.6) * 3.6 * idle, k);
+  head.x = lerp(head.x, head.tx * idle + Math.sin(t * 0.31) * HEAD_SWAY_YAW * idle, k);
+  head.y = lerp(head.y, head.ty * idle + Math.sin(t * 0.43 + 1.7) * HEAD_SWAY_PITCH * idle, k);
+  head.z = lerp(head.z, Math.sin(t * 0.27 + 0.6) * 2.5 * idle, k);
 }
 
 function stepBrow(dt) {
@@ -156,7 +172,7 @@ model.internalModel.on('beforeModelUpdate', () => {
   // brows stay static on request
 
   // head angles: model 2 can turn the head, model 1 has no such params (calls throw and are swallowed)
-  const hx = S.headManual !== null ? S.headManual * 30 : head.x;
+  const hx = S.headManual !== null ? S.headManual * 10 : head.x;
   p('ParamAngleX', hx);
   p('ParamAngleY', S.headManual !== null ? 0 : head.y);
   p('ParamAngleZ', S.headManual !== null ? 0 : head.z);
