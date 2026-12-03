@@ -57,6 +57,21 @@
       "Name": "ParamHairBack2"
     },
     {
+      "Id": "ParamHairBack3",
+      "GroupId": "",
+      "Name": "ParamHairBack3"
+    },
+    {
+      "Id": "ParamHairBack4",
+      "GroupId": "",
+      "Name": "ParamHairBack4"
+    },
+    {
+      "Id": "ParamHairBack5",
+      "GroupId": "",
+      "Name": "ParamHairBack5"
+    },
+    {
       "Id": "ParamHairFrontV",
       "GroupId": "",
       "Name": "ParamHairFrontV"
@@ -116,19 +131,11 @@
       "Name": "Ear L"
     },
     {
-      "Id": "04_ear_r",
-      "Name": "Ear R"
-    },
-    {
       "Id": "05_face_base",
       "Name": "Face Base"
     },
     {
-      "Id": "06_blush_l",
-      "Name": "Blush"
-    },
-    {
-      "Id": "06_blush_r",
+      "Id": "5_blush",
       "Name": "Blush"
     },
     {

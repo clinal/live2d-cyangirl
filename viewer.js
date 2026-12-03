@@ -4,13 +4,16 @@ const $ = id => document.getElementById(id);
 const q = new URLSearchParams(location.search);
 const still = q.has('still');
 
+const FIXED_W = q.has('w') ? +q.get('w') : null;
+const FIXED_H = q.has('h') ? +q.get('h') : null;
 const app = new PIXI.Application({
-  view: $('cv'), resizeTo: window, backgroundAlpha: 0, antialias: true,
+  view: $('cv'), ...(FIXED_W && FIXED_H ? { width: FIXED_W, height: FIXED_H } : { resizeTo: window }),
+  backgroundAlpha: 0, antialias: true,
   autoDensity: true, resolution: Math.min(devicePixelRatio || 1, 2),
   powerPreference: 'high-performance',
 });
 
-const model = await PIXI.live2d.Live2DModel.from('./model/cyangirl.model3.json?v=1796281336', { autoInteract: false });
+const model = await PIXI.live2d.Live2DModel.from('./model/cyangirl.model3.json?v=1796285770', { autoInteract: false });
 app.stage.addChild(model);
 window.__model = model;
 const core = model.internalModel.coreModel;
