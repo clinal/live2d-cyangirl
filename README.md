@@ -21,6 +21,10 @@ models/<id>/            model.model3.json, model.moc3, textures/, motions
 2. Add one line to `models.json`.
 3. Open the page with `?id=<id>` (the first entry is the default).
 
+## Docs
+
+- [模型 2 技术文档](docs/model-2.md) — 分层、绑定、参数、打分、复现步骤
+
 ## Params
 
 `ParamEyeLOpen/ROpen`, `ParamEyeBallX/Y`, `ParamMouthOpenY/Form`, `ParamBrowLY/RY`,
