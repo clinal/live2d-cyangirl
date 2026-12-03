@@ -94,8 +94,8 @@
       "Name": "Neck"
     },
     {
-      "Id": "03_clothing",
-      "Name": "Clothing"
+      "Id": "03_torso",
+      "Name": "Torso"
     },
     {
       "Id": "04_ear_l",
@@ -128,10 +128,6 @@
     {
       "Id": "07_mouth",
       "Name": "Mouth"
-    },
-    {
-      "Id": "08_hand_l",
-      "Name": "Hand L"
     },
     {
       "Id": "09_eye_white_l",
