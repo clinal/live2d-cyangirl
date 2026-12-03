@@ -13,7 +13,7 @@ const app = new PIXI.Application({
   powerPreference: 'high-performance',
 });
 
-const model = await PIXI.live2d.Live2DModel.from('./model/cyangirl.model3.json?v=1796292143', { autoInteract: false });
+const model = await PIXI.live2d.Live2DModel.from('./model/cyangirl.model3.json?v=1796292630', { autoInteract: false });
 app.stage.addChild(model);
 window.__model = model;
 const core = model.internalModel.coreModel;
