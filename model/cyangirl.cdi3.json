@@ -22,21 +22,6 @@
       "Name": "Mouth Form"
     },
     {
-      "Id": "ParamAngleX",
-      "GroupId": "Head",
-      "Name": "Angle X"
-    },
-    {
-      "Id": "ParamAngleY",
-      "GroupId": "Head",
-      "Name": "Angle Y"
-    },
-    {
-      "Id": "ParamAngleZ",
-      "GroupId": "Head",
-      "Name": "Angle Z"
-    },
-    {
       "Id": "ParamEyeBallX",
       "GroupId": "Eyes",
       "Name": "Eyeball X"
@@ -57,17 +42,57 @@
       "Name": "Brow R Y"
     },
     {
+      "Id": "ParamHairFront",
+      "GroupId": "Physics",
+      "Name": "Hair Front"
+    },
+    {
+      "Id": "ParamHairFront2",
+      "GroupId": "",
+      "Name": "ParamHairFront2"
+    },
+    {
+      "Id": "ParamHairBack",
+      "GroupId": "Physics",
+      "Name": "Hair Back"
+    },
+    {
+      "Id": "ParamHairBack2",
+      "GroupId": "",
+      "Name": "ParamHairBack2"
+    },
+    {
+      "Id": "ParamHairBack3",
+      "GroupId": "",
+      "Name": "ParamHairBack3"
+    },
+    {
+      "Id": "ParamHairBack4",
+      "GroupId": "",
+      "Name": "ParamHairBack4"
+    },
+    {
+      "Id": "ParamHairBack5",
+      "GroupId": "",
+      "Name": "ParamHairBack5"
+    },
+    {
+      "Id": "ParamHairFrontV",
+      "GroupId": "",
+      "Name": "ParamHairFrontV"
+    },
+    {
+      "Id": "ParamHairBackV",
+      "GroupId": "",
+      "Name": "ParamHairBackV"
+    },
+    {
       "Id": "ParamBreath",
       "GroupId": "Body",
       "Name": "Breath"
     }
   ],
   "ParameterGroups": [
-    {
-      "Id": "Head",
-      "GroupId": "",
-      "Name": "Head"
-    },
     {
       "Id": "Eyes",
       "GroupId": "",
@@ -82,6 +107,11 @@
       "Id": "Body",
       "GroupId": "",
       "Name": "Body"
+    },
+    {
+      "Id": "Physics",
+      "GroupId": "",
+      "Name": "Physics"
     }
   ],
   "Parts": [

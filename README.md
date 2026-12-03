@@ -1,31 +1,34 @@
-# 青蓝少女 · 单图生成的真实 Live2D 模型（See-through 版）
+# 青蓝少女 · 单图生成的真实 Live2D 模型（固定头部 + 自动待机）
 
 **在线预览**：<https://clinal.github.io/live2d-cyangirl/>
 
-## 这一版是怎么做的
+## 这一版的取法
 
-1. **单图分层**：[See-through](https://github.com/shitagaki-lab/see-through)（SIGGRAPH 2026，SDXL 系）在 RTX 4090 上跑 1024/30 步，拆出 23 个带深度序的语义层 PSD，并补全被遮挡的区域。
-   - 输入先垫成 1416×1416 方图，否则会被裁成正方形丢内容。
-2. **自动绑定**：[image2live2d](https://github.com/Wzhang3912/image2live2d) 把 PSD 转成网格/参数/物理，直接编码出 `.moc3`。
-3. **转头**：三轴关键帧烘焙到整个头部组（脸、眼、嘴、前后发、眼镜、发饰），身体保持不动。
-4. **渲染**：官方 `live2dcubismcore` + `pixi-live2d-display`，页面只负责驱动参数。
+头部与身体**完全固定**（模型里没有 `ParamAngle*` / `ParamBodyAngle*`），所以手停在原位、不会滑动；
+所有"活着"的感觉来自：
 
-## 层（来自 See-through）
+- **头发**：按"发根不动、发梢动"的权重自建了 9 条发丝参数（前发/后发各自独立相位），分层摆动，不是整块平移
+- **眼睛**：真实闭眼美术（eyelash + eye_closed 贴图），自然眨眼节奏，偶发连眨；视线做慢漂移 + 随机扫视
+- **嘴**：呼吸式轻微开合；点「麦克风口型」后按音量驱动
+- **眉毛**：不定时轻微抬起
+
+渲染：官方 `live2dcubismcore` + `pixi-live2d-display`。
+
+## 层（来自 See-through，1024/30 步）
 
 `front hair / back hair / headwear / face / eyebrow / eyelash / irides / eyewhite / eyewear / ears / earwear / nose / mouth / neck / neckwear / topwear / handwear`
 
-眼睛是**四件套**（眼白 / 虹膜 / 睫毛 / 闭眼美术），所以眨眼是真正的换图，不是把眼睛压扁。
+身体（topwear + handwear + neckwear）合并为一个 `torso` 层，避免手臂被当成独立关节转走。
 
 ## 参数
 
-`ParamAngleX/Y/Z`、`ParamEyeLOpen/ROpen`、`ParamEyeBallX/Y`、`ParamMouthOpenY`、`ParamMouthForm`、`ParamBrowLY/RY`、`ParamBreath`。
+`ParamEyeLOpen/ROpen`、`ParamEyeBallX/Y`、`ParamMouthOpenY/Form`、`ParamBrowLY/RY`、`ParamHairFront*` / `ParamHairBack*`（发丝），无头部/身体角度参数。
 
 ## 已知问题
 
-- **手压脸**：手是独立层，转头时会有缝，脸的遮挡区还要再 inpaint 一次。
-- **玩偶**：handwear 层里被切碎。
-- **顶部深色块**：See-through 判定为背景并去掉（边缘破碎、带网点，与右缘"翅膀"同类）；若确认是帽子，需要单独抠一层贴回。
-- 1024 输出，脸层约 315×344 px；1280 会更细。
+- 手压脸的接触边仍靠原图，头部固定后不会再错位，但脸的遮挡区没有补画（改头做表情时会缺）
+- See-through 的 handwear 层被切得较碎，左袖偏薄
+- 1024 输出；1280 会更细
 
 ## 本地运行
 
