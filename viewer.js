@@ -10,16 +10,19 @@ const app = new PIXI.Application({
   powerPreference: 'high-performance',
 });
 
-const model = await PIXI.live2d.Live2DModel.from('./model/cyangirl.model3.json?v=1796273998', { autoInteract: false });
+const model = await PIXI.live2d.Live2DModel.from('./model/cyangirl.model3.json?v=1796274419', { autoInteract: false });
 app.stage.addChild(model);
 window.__model = model;
 const core = model.internalModel.coreModel;
-let MOUTH_PART = 10;
-try {
-  const ids = core._model?.parts?.ids || [];
-  const idx = ids.indexOf('07_mouth');
-  if (idx >= 0) MOUTH_PART = idx;
-} catch (e) {}
+// the closed-mouth lineart lives in this part; hide it by ID, not by a hand-counted index
+const MOUTH_ID = '07_mouth';
+const setMouthOpacity = v => {
+  try { core.setPartOpacityById(MOUTH_ID, v); return; } catch (e) {}
+  try {
+    const i = core.getPartIndex(MOUTH_ID);
+    if (i >= 0) core.setPartOpacityByIndex(i, v);
+  } catch (e) {}
+};
 
 const cw = model.width || 1000, ch = model.height || 1000;
 function fit() {
@@ -118,7 +121,7 @@ model.internalModel.on('beforeModelUpdate', () => {
   p('ParamMouthOpenY', mouthOpen);
   // the closed-mouth lineart only hides once the mouth is really open
   try {
-    core.setPartOpacityByIndex(MOUTH_PART, mouthOpen > 0.04 ? Math.max(0, 1 - (mouthOpen - 0.04) / 0.20) : 1);
+    setMouthOpacity(mouthOpen > 0.04 ? Math.max(0, 1 - (mouthOpen - 0.04) / 0.20) : 1);
   } catch (e) {}
   // brows stay static on request
 
