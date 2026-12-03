@@ -24,4 +24,7 @@ models/<id>/            model.model3.json, model.moc3, textures/, motions
 ## Params
 
 `ParamEyeLOpen/ROpen`, `ParamEyeBallX/Y`, `ParamMouthOpenY/Form`, `ParamBrowLY/RY`,
-`ParamHairFront*` / `ParamHairBack*`. No head/body angle params.
+`ParamHairFront*` / `ParamHairBack*`.
+
+Id `2` also has `ParamAngleX/Y/Z`: the head turns (idle sway plus pointer follow, `?head=-1..1`
+overrides it). Id `1` is a static-head build, so those parameter writes are ignored there.
