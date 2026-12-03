@@ -100,8 +100,8 @@ model.internalModel.on('beforeModelUpdate', () => {
   p('ParamEyeBallX', gx);
   p('ParamEyeBallY', S.irisManual !== null ? 0 : gaze.y);
   if (!micOn) p('ParamMouthOpenY', S.mouthManual !== null ? S.mouthManual : 0.02 + 0.02 * Math.sin(performance.now() / 2400));
-  p('ParamBrowLY', brow.v);
-  p('ParamBrowRY', brow.v * 0.8);
+  // brows stay static on request
+
 
   if (S.auto) {
     const t = performance.now() / 1000;
@@ -109,11 +109,12 @@ model.internalModel.on('beforeModelUpdate', () => {
     // layered wind: each strand group has its own phase so the mass never moves as one block
     p('ParamHairFront', Math.sin(t * 0.62) * 0.45 * a);
     p('ParamHairFront2', Math.sin(t * 0.83 + 0.9) * 0.38 * a);
-    p('ParamHairBack', Math.sin(t * 0.37 + 1.4) * 0.55 * a);
-    p('ParamHairBack2', Math.sin(t * 0.51 + 2.1) * 0.42 * a);
-    p('ParamHairBack3', Math.sin(t * 0.77 + 0.3) * 0.30 * a);
-    p('ParamHairBack4', Math.sin(t * 1.05 + 1.7) * 0.22 * a);
-    p('ParamHairBack5', Math.sin(t * 1.31 + 2.6) * 0.16 * a);
+    // back hair: bigger, slower, with a secondary wave so the mass reads as separate from the head
+    p('ParamHairBack', (Math.sin(t * 0.37 + 1.4) * 0.75 + Math.sin(t * 0.19) * 0.25) * a);
+    p('ParamHairBack2', (Math.sin(t * 0.51 + 2.1) * 0.65 + Math.sin(t * 0.23 + 1.0) * 0.2) * a);
+    p('ParamHairBack3', Math.sin(t * 0.77 + 0.3) * 0.55 * a);
+    p('ParamHairBack4', Math.sin(t * 1.05 + 1.7) * 0.35 * a);
+    p('ParamHairBack5', Math.sin(t * 1.31 + 2.6) * 0.25 * a);
     p('ParamHairFrontV', Math.sin(t * 0.44 + 0.5) * 0.22 * a);
     p('ParamHairBackV', Math.sin(t * 0.39 + 1.9) * 0.26 * a);
   }
