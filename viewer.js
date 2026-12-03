@@ -14,7 +14,7 @@ const app = new PIXI.Application({
 });
 
 // model id comes from ?id=; the manifest lists what is available
-const manifest = await (await fetch('./models.json?v=1796310811')).json();
+const manifest = await (await fetch('./models.json?v=1796321300')).json();
 const wantId = q.get('id');
 const entry = manifest.find(m => m.id === wantId) || manifest[0];
 const model = await PIXI.live2d.Live2DModel.from(`./models/${entry.id}/${entry.file}`, { autoInteract: false });
@@ -48,6 +48,7 @@ const S = {
   eyeManual: q.has('eyeOpen') ? +q.get('eyeOpen') : null,
   mouthManual: q.has('mouthOpen') ? +q.get('mouthOpen') : null,
   irisManual: q.has('irisX') ? +q.get('irisX') : null,
+  headManual: q.has('head') ? +q.get('head') : null,
   hairAmp: q.has('hair') ? +q.get('hair') : 1.0,
   auto: !still,
 };
@@ -103,6 +104,27 @@ function stepGaze(dt, t) {
   gaze.y = lerp(gaze.y, gaze.ty + Math.sin(t * 0.31 + 1.1) * 0.05, k);
 }
 
+// head angles: idle sway plus pointer follow (models without ParamAngle* just ignore this)
+const head = { x: 0, y: 0, z: 0, tx: 0, ty: 0, last: 0 };
+if (!still) {
+  window.addEventListener('pointermove', e => {
+    const nx = (e.clientX / innerWidth) * 2 - 1;
+    const ny = (e.clientY / innerHeight) * 2 - 1;
+    head.tx = Math.max(-1, Math.min(1, nx)) * 22;
+    head.ty = Math.max(-1, Math.min(1, ny)) * 14;
+  }, { passive: true });
+}
+function stepHead(t) {
+  const now = performance.now() / 1000;
+  const dt = head.last ? Math.min(0.05, now - head.last) : 0.016;
+  head.last = now;
+  const idle = (still || !S.auto) ? 0.25 : 1;
+  const k = 1 - Math.exp(-dt * 5.5);
+  head.x = lerp(head.x, head.tx * idle + Math.sin(t * 0.31) * 6.5 * idle, k);
+  head.y = lerp(head.y, head.ty * idle + Math.sin(t * 0.43 + 1.7) * 3.2 * idle, k);
+  head.z = lerp(head.z, Math.sin(t * 0.27 + 0.6) * 3.6 * idle, k);
+}
+
 function stepBrow(dt) {
   brow.next -= dt;
   if (brow.next <= 0) { brow.next = 4 + Math.random() * 6; brow.t = 0.001; }
@@ -133,6 +155,11 @@ model.internalModel.on('beforeModelUpdate', () => {
   } catch (e) {}
   // brows stay static on request
 
+  // head angles: model 2 can turn the head, model 1 has no such params (calls throw and are swallowed)
+  const hx = S.headManual !== null ? S.headManual * 30 : head.x;
+  p('ParamAngleX', hx);
+  p('ParamAngleY', S.headManual !== null ? 0 : head.y);
+  p('ParamAngleZ', S.headManual !== null ? 0 : head.z);
 
   if (S.auto) {
     const a = S.hairAmp;
@@ -151,7 +178,7 @@ model.internalModel.on('beforeModelUpdate', () => {
 });
 
 // ---------------------------------------------------------------- UI
-const sliders = ['mouthOpen', 'eyeOpen', 'irisX', 'hair'];
+const sliders = ['mouthOpen', 'eyeOpen', 'irisX', 'head', 'hair'];
 for (const id of sliders) {
   const el = $(id);
   el.addEventListener('input', () => {
@@ -160,6 +187,7 @@ for (const id of sliders) {
     if (id === 'mouthOpen') S.mouthManual = v;
     if (id === 'eyeOpen') S.eyeManual = v;
     if (id === 'irisX') S.irisManual = v;
+    if (id === 'head') S.headManual = v;
     if (id === 'hair') S.hairAmp = v;
   });
 }
@@ -214,7 +242,7 @@ app.ticker.add(() => {
   const now = performance.now();
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   const t = now / 1000;
-  stepBlink(dt); stepGaze(dt, t); stepBrow(dt);
+  stepBlink(dt); stepGaze(dt, t); stepBrow(dt); stepHead(t);
   acc += dt; frames++;
   if (acc > 0.5) { $('fps').textContent = (frames / acc).toFixed(0) + ' fps'; acc = 0; frames = 0; }
 });

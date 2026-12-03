@@ -1,0 +1,163 @@
+{
+  "Version": 3,
+  "FileReferences": {
+    "Moc": "model.moc3",
+    "Textures": [
+      "textures/000_tex_00_hair_back.png",
+      "textures/001_tex_01_clothing.png",
+      "textures/002_tex_02_neck.png",
+      "textures/003_tex_04_hand_l.png",
+      "textures/004_tex_05_hand_r.png",
+      "textures/005_tex_06_ear_l.png",
+      "textures/006_tex_07_ear_l.png",
+      "textures/007_tex_08_face_base.png",
+      "textures/008_tex_09_blush_l.png",
+      "textures/009_tex_09_blush_r.png",
+      "textures/010_tex_09_nose.png",
+      "textures/011_tex_10_mouth_cavity.png",
+      "textures/012_tex_10_mouth.png",
+      "textures/013_tex_13_eye_white_l.png",
+      "textures/014_tex_14_eye_white_r.png",
+      "textures/015_tex_15_pupil_l.png",
+      "textures/016_tex_16_eye_l.png",
+      "textures/017_tex_16_eye_closed_l.png",
+      "textures/018_tex_17_pupil_r.png",
+      "textures/019_tex_18_eye_r.png",
+      "textures/020_tex_18_eye_closed_r.png",
+      "textures/021_tex_19_hair_front.png",
+      "textures/022_tex_03_accessory.png",
+      "textures/023_tex_11_eyebrow_l.png",
+      "textures/024_tex_12_eyebrow_r.png"
+    ],
+    "Physics": "model.physics3.json",
+    "DisplayInfo": "model.cdi3.json",
+    "Motions": {
+      "Idle": [
+        {
+          "File": "model.idle.motion3.json"
+        }
+      ],
+      "Smile": [
+        {
+          "File": "model.smile.motion3.json"
+        },
+        {
+          "File": "model.smile.motion3.json"
+        }
+      ],
+      "Surprise": [
+        {
+          "File": "model.surprise.motion3.json"
+        }
+      ],
+      "Sad": [
+        {
+          "File": "model.sad.motion3.json"
+        }
+      ],
+      "Angry": [
+        {
+          "File": "model.angry.motion3.json"
+        }
+      ],
+      "Shy": [
+        {
+          "File": "model.shy.motion3.json"
+        }
+      ],
+      "Head_yaw": [
+        {
+          "File": "model.head_yaw.motion3.json"
+        }
+      ],
+      "Head_pitch": [
+        {
+          "File": "model.head_pitch.motion3.json"
+        }
+      ],
+      "Head_roll": [
+        {
+          "File": "model.head_roll.motion3.json"
+        }
+      ],
+      "Head_shake": [
+        {
+          "File": "model.head_shake.motion3.json"
+        }
+      ],
+      "Body_sway": [
+        {
+          "File": "model.body_sway.motion3.json"
+        }
+      ],
+      "Body_bow": [
+        {
+          "File": "model.body_bow.motion3.json"
+        }
+      ],
+      "Talk": [
+        {
+          "File": "model.talk.motion3.json"
+        }
+      ],
+      "Smirk": [
+        {
+          "File": "model.smirk.motion3.json"
+        }
+      ],
+      "Cheek": [
+        {
+          "File": "model.cheek.motion3.json"
+        }
+      ],
+      "Look": [
+        {
+          "File": "model.look.motion3.json"
+        }
+      ],
+      "Blink": [
+        {
+          "File": "model.blink.motion3.json"
+        }
+      ],
+      "Brows": [
+        {
+          "File": "model.brows.motion3.json"
+        }
+      ],
+      "Brow_form": [
+        {
+          "File": "model.brow_form.motion3.json"
+        }
+      ],
+      "Sweep": [
+        {
+          "File": "model.sweep.motion3.json"
+        }
+      ]
+    }
+  },
+  "Groups": [
+    {
+      "Target": "Parameter",
+      "Name": "EyeBlink",
+      "Ids": [
+        "ParamEyeLOpen",
+        "ParamEyeROpen"
+      ]
+    },
+    {
+      "Target": "Parameter",
+      "Name": "LipSync",
+      "Ids": [
+        "ParamMouthOpenY"
+      ]
+    }
+  ],
+  "HitAreas": [
+    {
+      "Id": "08_face_base",
+      "Name": "Head"
+    }
+  ]
+}
