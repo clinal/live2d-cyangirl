@@ -10,7 +10,7 @@ const app = new PIXI.Application({
   powerPreference: 'high-performance',
 });
 
-const model = await PIXI.live2d.Live2DModel.from('./model/cyangirl.model3.json?v=1796275658', { autoInteract: false });
+const model = await PIXI.live2d.Live2DModel.from('./model/cyangirl.model3.json?v=1796275791', { autoInteract: false });
 app.stage.addChild(model);
 window.__model = model;
 const core = model.internalModel.coreModel;
@@ -121,7 +121,8 @@ model.internalModel.on('beforeModelUpdate', () => {
   p('ParamMouthOpenY', mouthOpen);
   // the closed-mouth lineart only hides once the mouth is really open
   try {
-    setMouthOpacity(mouthOpen > 0.04 ? Math.max(0, 1 - (mouthOpen - 0.04) / 0.20) : 1);
+    // the lineart and the cavity must never coexist: hide the line at the first sign of opening
+    setMouthOpacity(mouthOpen > 0.02 ? 0 : 1);
   } catch (e) {}
   // brows stay static on request
 
