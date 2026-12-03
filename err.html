@@ -1,0 +1,12 @@
+<!doctype html><meta charset="utf-8"><body style="background:#000;color:#0f0;font:14px monospace"><pre id="out">loading</pre>
+<script src="./vendor/live2dcubismcore.min.js"></script>
+<script src="./vendor/pixi.min.js"></script>
+<script src="./vendor/cubism4.min.js"></script>
+<script>
+(async()=>{const o=document.getElementById('out');
+try{
+ const app=new PIXI.Application({width:800,height:800,backgroundAlpha:0});
+ const m=await PIXI.live2d.Live2DModel.from('./model/cyangirl.model3.json',{autoInteract:false});
+ o.textContent='OK model '+m.width+'x'+m.height;
+}catch(e){o.textContent='ERR '+(e&&e.stack||e);}})();
+</script></body>
