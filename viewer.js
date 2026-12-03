@@ -14,7 +14,7 @@ const app = new PIXI.Application({
 });
 
 // model id comes from ?id=; the manifest lists what is available
-const manifest = await (await fetch('./models.json?v=1796327746')).json();
+const manifest = await (await fetch('./models.json?v=1796329176')).json();
 const wantId = q.get('id');
 const entry = manifest.find(m => m.id === wantId) || manifest[0];
 const model = await PIXI.live2d.Live2DModel.from(`./models/${entry.id}/${entry.file}`, { autoInteract: false });
