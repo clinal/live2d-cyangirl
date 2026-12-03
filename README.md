@@ -1,42 +1,36 @@
-# 青蓝少女 · 单图生成的真实 Live2D 模型
+# 青蓝少女 · 单图生成的真实 Live2D 模型（See-through 版）
 
 **在线预览**：<https://clinal.github.io/live2d-cyangirl/>
 
-## 这是什么
+## 这一版是怎么做的
 
-- 一份**真正的 `.moc3`**：由反向工程的 moc3 编码器从分层图生成（没有用 Cubism Editor，也没有套用别人的模型模板）。
-- 渲染用**官方 Cubism Core** + `pixi-live2d-display`（第三方前端库），不是手写渲染器。
-- 配套 `model3.json` / `physics3.json` / `motion3.json` / `cdi3.json`。
+1. **单图分层**：[See-through](https://github.com/shitagaki-lab/see-through)（SIGGRAPH 2026，SDXL 系）在 RTX 4090 上跑 1024/30 步，拆出 23 个带深度序的语义层 PSD，并补全被遮挡的区域。
+   - 输入先垫成 1416×1416 方图，否则会被裁成正方形丢内容。
+2. **自动绑定**：[image2live2d](https://github.com/Wzhang3912/image2live2d) 把 PSD 转成网格/参数/物理，直接编码出 `.moc3`。
+3. **转头**：三轴关键帧烘焙到整个头部组（脸、眼、嘴、前后发、眼镜、发饰），身体保持不动。
+4. **渲染**：官方 `live2dcubismcore` + `pixi-live2d-display`，页面只负责驱动参数。
 
-## 分层与绑定
+## 层（来自 See-through）
 
-| 层 | 说明 |
-| --- | --- |
-| `00_hair_back` | 后发（整块头发的后层） |
-| `05_torso` | 身体、衣服、手臂、抱着的玩偶 |
-| `10_face_base` | 脸部皮肤（眼、嘴、刘海区域已补肤色） |
-| `11_eye_white_l` / `12_eye_white_r` | 左右眼（含虹膜、镜框） |
-| `20_mouth` (+ `mouth_cavity`) | 嘴与口腔 |
-| `40_hair_front_l/r` | 刘海与前侧发 |
-| `50_accessory` | 帽子、帽子上的玩偶、蝴蝶结、发夹、星星等头饰 |
+`front hair / back hair / headwear / face / eyebrow / eyelash / irides / eyewhite / eyewear / ears / earwear / nose / mouth / neck / neckwear / topwear / handwear`
 
-参数：`ParamAngleX/Y/Z`、`ParamEyeLOpen/ROpen`、`ParamEyeBallX/Y`、`ParamMouthOpenY`、`ParamMouthForm`。
+眼睛是**四件套**（眼白 / 虹膜 / 睫毛 / 闭眼美术），所以眨眼是真正的换图，不是把眼睛压扁。
 
-- **转头**：以脖子为支点的三轴连续变换，同时作用于整个头部组（脸、眼、嘴、头发、帽子、头饰），所以各层不会错位；身体保持不动。
-- **眨眼**：眼睛网格向下方收拢（keyform），眼窝处是拟合回的肤色。
-- **口型**：嘴的 keyform 打开口腔内层。
+## 参数
 
-## 已知限制（这一版）
+`ParamAngleX/Y/Z`、`ParamEyeLOpen/ROpen`、`ParamEyeBallX/Y`、`ParamMouthOpenY`、`ParamMouthForm`、`ParamBrowLY/RY`、`ParamBreath`。
 
-1. 转头是「平移 + 轻微压缩」的近似，不是真正的 3D warp；±30° 时会显得偏平。
-2. 头发没有独立物理；`physics3.json` 产出了但没有驱动（关掉是为了避免分层接缝在摆动时露出）。
-3. 抠图仍残留少数浅色纸片装饰（画面顶部与右缘的碎点/翅膀形），它们是和人物浅色区连通的，需要逐块手工剔。
-4. 手贴脸：手属于身体层，头转时会与脸产生轻微相对位移。
+## 已知问题
+
+- **手压脸**：手是独立层，转头时会有缝，脸的遮挡区还要再 inpaint 一次。
+- **玩偶**：handwear 层里被切碎。
+- **顶部深色块**：See-through 判定为背景并去掉（边缘破碎、带网点，与右缘"翅膀"同类）；若确认是帽子，需要单独抠一层贴回。
+- 1024 输出，脸层约 315×344 px；1280 会更细。
 
 ## 本地运行
 
 ```sh
-python3 -m http.server 8000
+./run.sh    # http://127.0.0.1:8000/
 ```
 
 ## 版权

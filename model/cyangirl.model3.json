@@ -3,16 +3,32 @@
   "FileReferences": {
     "Moc": "cyangirl.moc3",
     "Textures": [
-      "textures/000_tex_00_hair_back.webp",
-      "textures/001_tex_05_torso.webp",
-      "textures/002_tex_10_face_base.webp",
-      "textures/003_tex_11_eye_white_l.webp",
-      "textures/004_tex_12_eye_white_r.webp",
-      "textures/005_tex_20_mouth.webp",
-      "textures/006_tex_20_mouth_cavity.webp",
-      "textures/007_tex_40_hair_front_l.webp",
-      "textures/008_tex_40_hair_front_r.webp",
-      "textures/009_tex_50_accessory.webp"
+      "textures/000_tex_01_hair_back.png",
+      "textures/001_tex_02_neck.png",
+      "textures/002_tex_03_clothing.png",
+      "textures/003_tex_04_ear_l.png",
+      "textures/004_tex_04_ear_r.png",
+      "textures/005_tex_05_face_base.png",
+      "textures/006_tex_06_blush_l.png",
+      "textures/007_tex_06_blush_r.png",
+      "textures/008_tex_06_nose.png",
+      "textures/009_tex_7_mouth_cavity.png",
+      "textures/010_tex_07_mouth.png",
+      "textures/011_tex_08_hand_l.png",
+      "textures/012_tex_09_eye_white_l.png",
+      "textures/013_tex_10_eye_white_r.png",
+      "textures/014_tex_11_eye_l.png",
+      "textures/015_tex_11_eye_closed_l.png",
+      "textures/016_tex_12_eye_r.png",
+      "textures/017_tex_12_eye_closed_r.png",
+      "textures/018_tex_13_pupil_l.png",
+      "textures/019_tex_14_pupil_r.png",
+      "textures/020_tex_18_hair_front.png",
+      "textures/021_tex_00_accessory.png",
+      "textures/022_tex_15_eyebrow_l.png",
+      "textures/023_tex_19_accessory.png",
+      "textures/024_tex_16_eyebrow_r.png",
+      "textures/025_tex_17_accessory.png"
     ],
     "DisplayInfo": "cyangirl.cdi3.json",
     "Motions": {
@@ -89,9 +105,29 @@
           "File": "cyangirl.smirk.motion3.json"
         }
       ],
+      "Cheek": [
+        {
+          "File": "cyangirl.cheek.motion3.json"
+        }
+      ],
+      "Look": [
+        {
+          "File": "cyangirl.look.motion3.json"
+        }
+      ],
       "Blink": [
         {
           "File": "cyangirl.blink.motion3.json"
+        }
+      ],
+      "Brows": [
+        {
+          "File": "cyangirl.brows.motion3.json"
+        }
+      ],
+      "Brow_form": [
+        {
+          "File": "cyangirl.brow_form.motion3.json"
         }
       ],
       "Sweep": [
@@ -120,11 +156,7 @@
   ],
   "HitAreas": [
     {
-      "Id": "05_torso",
-      "Name": "Body"
-    },
-    {
-      "Id": "10_face_base",
+      "Id": "05_face_base",
       "Name": "Head"
     }
   ]

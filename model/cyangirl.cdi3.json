@@ -37,6 +37,26 @@
       "Name": "Angle Z"
     },
     {
+      "Id": "ParamEyeBallX",
+      "GroupId": "Eyes",
+      "Name": "Eyeball X"
+    },
+    {
+      "Id": "ParamEyeBallY",
+      "GroupId": "Eyes",
+      "Name": "Eyeball Y"
+    },
+    {
+      "Id": "ParamBrowLY",
+      "GroupId": "Eyes",
+      "Name": "Brow L Y"
+    },
+    {
+      "Id": "ParamBrowRY",
+      "GroupId": "Eyes",
+      "Name": "Brow R Y"
+    },
+    {
       "Id": "ParamBreath",
       "GroupId": "Body",
       "Name": "Breath"
@@ -66,43 +86,107 @@
   ],
   "Parts": [
     {
-      "Id": "00_hair_back",
+      "Id": "01_hair_back",
       "Name": "Hair Back"
     },
     {
-      "Id": "05_torso",
-      "Name": "Torso"
+      "Id": "02_neck",
+      "Name": "Neck"
     },
     {
-      "Id": "10_face_base",
+      "Id": "03_clothing",
+      "Name": "Clothing"
+    },
+    {
+      "Id": "04_ear_l",
+      "Name": "Ear L"
+    },
+    {
+      "Id": "04_ear_r",
+      "Name": "Ear R"
+    },
+    {
+      "Id": "05_face_base",
       "Name": "Face Base"
     },
     {
-      "Id": "11_eye_white_l",
-      "Name": "Eye White L"
+      "Id": "06_blush_l",
+      "Name": "Blush"
     },
     {
-      "Id": "12_eye_white_r",
-      "Name": "Eye White R"
+      "Id": "06_blush_r",
+      "Name": "Blush"
     },
     {
-      "Id": "20_mouth",
-      "Name": "Mouth"
+      "Id": "06_nose",
+      "Name": "Nose"
     },
     {
-      "Id": "20_mouth_cavity",
+      "Id": "7_mouth_cavity",
       "Name": "Mouth Cavity"
     },
     {
-      "Id": "40_hair_front_l",
+      "Id": "07_mouth",
+      "Name": "Mouth"
+    },
+    {
+      "Id": "08_hand_l",
+      "Name": "Hand L"
+    },
+    {
+      "Id": "09_eye_white_l",
+      "Name": "Eye White L"
+    },
+    {
+      "Id": "10_eye_white_r",
+      "Name": "Eye White R"
+    },
+    {
+      "Id": "11_eye_l",
+      "Name": "Eye L"
+    },
+    {
+      "Id": "11_eye_closed_l",
+      "Name": "Eye Closed L"
+    },
+    {
+      "Id": "12_eye_r",
+      "Name": "Eye R"
+    },
+    {
+      "Id": "12_eye_closed_r",
+      "Name": "Eye Closed R"
+    },
+    {
+      "Id": "13_pupil_l",
+      "Name": "Pupil L"
+    },
+    {
+      "Id": "14_pupil_r",
+      "Name": "Pupil R"
+    },
+    {
+      "Id": "18_hair_front",
       "Name": "Hair Front"
     },
     {
-      "Id": "40_hair_front_r",
-      "Name": "Hair Front"
+      "Id": "00_accessory",
+      "Name": "Accessory"
     },
     {
-      "Id": "50_accessory",
+      "Id": "15_eyebrow_l",
+      "Name": "Eyebrow L"
+    },
+    {
+      "Id": "19_accessory",
+      "Name": "Accessory"
+    },
+    {
+      "Id": "16_eyebrow_r",
+      "Name": "Eyebrow R"
+    },
+    {
+      "Id": "17_accessory",
       "Name": "Accessory"
     }
   ]
