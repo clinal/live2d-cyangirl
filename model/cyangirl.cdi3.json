@@ -52,11 +52,6 @@
       "Name": "ParamHairFront2"
     },
     {
-      "Id": "ParamHairFront3",
-      "GroupId": "",
-      "Name": "ParamHairFront3"
-    },
-    {
       "Id": "ParamHairBack",
       "GroupId": "Physics",
       "Name": "Hair Back"
@@ -226,6 +221,10 @@
     },
     {
       "Id": "25_static",
+      "Name": "Accessory"
+    },
+    {
+      "Id": "36_bow",
       "Name": "Accessory"
     }
   ]
