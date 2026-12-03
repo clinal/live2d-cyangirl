@@ -10,10 +10,16 @@ const app = new PIXI.Application({
   powerPreference: 'high-performance',
 });
 
-const model = await PIXI.live2d.Live2DModel.from('./model/cyangirl.model3.json', { autoInteract: false });
+const model = await PIXI.live2d.Live2DModel.from('./model/cyangirl.model3.json?v=1796271314', { autoInteract: false });
 app.stage.addChild(model);
 window.__model = model;
 const core = model.internalModel.coreModel;
+let MOUTH_PART = 10;
+try {
+  const ids = core._model?.parts?.ids || [];
+  const idx = ids.indexOf('07_mouth');
+  if (idx >= 0) MOUTH_PART = idx;
+} catch (e) {}
 
 const cw = model.width || 1000, ch = model.height || 1000;
 function fit() {
@@ -36,6 +42,7 @@ const S = {
   auto: !still,
 };
 let micOn = false;
+let lastMic = 0;
 
 // blink state machine
 const blink = { next: 1.5 + Math.random() * 2.5, t: 0, phase: 'idle', open: 1, double: false };
@@ -99,7 +106,13 @@ model.internalModel.on('beforeModelUpdate', () => {
   const gx = S.irisManual !== null ? S.irisManual : gaze.x;
   p('ParamEyeBallX', gx);
   p('ParamEyeBallY', S.irisManual !== null ? 0 : gaze.y);
-  if (!micOn) p('ParamMouthOpenY', S.mouthManual !== null ? S.mouthManual : 0.02 + 0.02 * Math.sin(performance.now() / 2400));
+  const mouthOpen = micOn ? undefined : (S.mouthManual !== null ? S.mouthManual : 0.02 + 0.02 * Math.sin(performance.now() / 2400));
+  if (mouthOpen !== undefined) p('ParamMouthOpenY', mouthOpen);
+  // hide the closed-mouth lineart as the mouth opens
+  try {
+    const mo = micOn ? lastMic : (mouthOpen ?? 0);
+    core.setPartOpacityByIndex(MOUTH_PART, mo > 0.02 ? Math.max(0, 1 - (mo - 0.02) / 0.25) : 1);
+  } catch (e) {}
   // brows stay static on request
 
 
@@ -188,7 +201,8 @@ app.ticker.add(() => {
     const rms = Math.sqrt(s / data.length);
     const lvl = Math.min(1, Math.pow(rms * 4.2, 0.75));
     $('meter').firstElementChild.style.width = (lvl * 100).toFixed(0) + '%';
-    try { core.setParameterValueById('ParamMouthOpenY', Math.max(lvl, 0.02)); } catch (e) {}
+    lastMic = Math.max(lvl, 0.02);
+    try { core.setParameterValueById('ParamMouthOpenY', lastMic); } catch (e) {}
   }
   acc += dt; frames++;
   if (acc > 0.5) { $('fps').textContent = (frames / acc).toFixed(0) + ' fps'; acc = 0; frames = 0; }
