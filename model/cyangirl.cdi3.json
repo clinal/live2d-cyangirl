@@ -218,6 +218,10 @@
     {
       "Id": "30_static",
       "Name": "Accessory"
+    },
+    {
+      "Id": "31_ornament",
+      "Name": "Accessory"
     }
   ]
 }

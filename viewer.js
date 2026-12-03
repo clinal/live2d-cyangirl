@@ -10,7 +10,7 @@ const app = new PIXI.Application({
   powerPreference: 'high-performance',
 });
 
-const model = await PIXI.live2d.Live2DModel.from('./model/cyangirl.model3.json?v=1796272867', { autoInteract: false });
+const model = await PIXI.live2d.Live2DModel.from('./model/cyangirl.model3.json?v=1796273444', { autoInteract: false });
 app.stage.addChild(model);
 window.__model = model;
 const core = model.internalModel.coreModel;
@@ -51,6 +51,13 @@ const gaze = { x: 0, y: 0, tx: 0, ty: 0, next: 1 + Math.random() * 2 };
 // brow: rare raises
 const brow = { v: 0, next: 3 + Math.random() * 5, t: 0 };
 
+// automatic mouth: closed most of the time, a soft opening every few seconds
+function autoMouth(t) {
+  const cycle = Math.sin(t * 0.21);
+  if (cycle < 0.72) return 0;
+  const k = (cycle - 0.72) / 0.28;
+  return Math.min(0.55, k * (0.25 + 0.20 * Math.sin(t * 2.1)) + 0.0);
+}
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const lerp = (a, b, t) => a + (b - a) * t;
 
@@ -100,24 +107,23 @@ function stepBrow(dt) {
 // ---------------------------------------------------------------- params
 model.internalModel.on('beforeModelUpdate', () => {
   const p = (id, v) => { try { core.setParameterValueById(id, v); } catch (e) {} };
+  const t = performance.now() / 1000;
   const open = S.eyeManual !== null ? S.eyeManual : blink.open;
   p('ParamEyeLOpen', open);
   p('ParamEyeROpen', open);
   const gx = S.irisManual !== null ? S.irisManual : gaze.x;
   p('ParamEyeBallX', gx);
   p('ParamEyeBallY', S.irisManual !== null ? 0 : gaze.y);
-  const mouthOpen = micOn ? undefined : (S.mouthManual !== null ? S.mouthManual : 0.02 + 0.02 * Math.sin(performance.now() / 2400));
-  if (mouthOpen !== undefined) p('ParamMouthOpenY', mouthOpen);
-  // hide the closed-mouth lineart as the mouth opens
+  const mouthOpen = S.mouthManual !== null ? S.mouthManual : autoMouth(t);
+  p('ParamMouthOpenY', mouthOpen);
+  // the closed-mouth lineart only hides once the mouth is really open
   try {
-    const mo = micOn ? lastMic : (mouthOpen ?? 0);
-    core.setPartOpacityByIndex(MOUTH_PART, mo > 0.02 ? Math.max(0, 1 - (mo - 0.02) / 0.25) : 1);
+    core.setPartOpacityByIndex(MOUTH_PART, mouthOpen > 0.04 ? Math.max(0, 1 - (mouthOpen - 0.04) / 0.20) : 1);
   } catch (e) {}
   // brows stay static on request
 
 
   if (S.auto) {
-    const t = performance.now() / 1000;
     const a = S.hairAmp;
     // layered wind: each strand group has its own phase so the mass never moves as one block
     p('ParamHairFront', Math.sin(t * 0.62) * 0.45 * a);
@@ -127,7 +133,7 @@ model.internalModel.on('beforeModelUpdate', () => {
     p('ParamHairBack2', (Math.sin(t * 0.51 + 2.1) * 0.65 + Math.sin(t * 0.23 + 1.0) * 0.2) * a);
     p('ParamHairBack3', Math.sin(t * 0.77 + 0.3) * 0.55 * a);
     p('ParamHairBack4', Math.sin(t * 1.05 + 1.7) * 0.35 * a);
-    p('ParamHairBack5', Math.sin(t * 1.31 + 2.6) * 0.25 * a);
+    p('ParamHairBack5', Math.sin(t * 1.31 + 2.6) * 0.85 * a);   // this one also swings the top-right ornament
     p('ParamHairFrontV', Math.sin(t * 0.44 + 0.5) * 0.22 * a);
     p('ParamHairBackV', Math.sin(t * 0.39 + 1.9) * 0.26 * a);
   }
@@ -153,17 +159,6 @@ $('auto').addEventListener('click', e => {
 $('pan').addEventListener('click', () => $('hud').classList.toggle('hidden'));
 
 let audio = null;
-$('mic').addEventListener('click', async e => {
-  if (micOn) { micOn = false; e.currentTarget.classList.remove('on'); audio?.ctx.close(); audio = null; $('meter').firstElementChild.style.width = '0%'; return; }
-  try {
-    const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
-    const ctx = new (window.AudioContext || window.webkitAudioContext)();
-    const an = ctx.createAnalyser(); an.fftSize = 1024; an.smoothingTimeConstant = 0.6;
-    ctx.createMediaStreamSource(stream).connect(an);
-    audio = { ctx, an, data: new Uint8Array(an.fftSize) };
-    micOn = true; e.currentTarget.classList.add('on');
-  } catch (err) { alert('麦克风权限被拒绝：' + err.message); }
-});
 
 $('bgsel').addEventListener('change', e => {
   document.body.dataset.bg = e.target.value;
@@ -180,7 +175,6 @@ window.addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
   if (k === 'h') $('hud').classList.toggle('hidden');
   if (k === 'b') { blink.phase = 'close'; blink.t = 0; blink.double = false; }
-  if (k === 'm') $('mic').click();
 });
 
 if (q.has('bg')) { document.body.dataset.bg = q.get('bg'); $('bgsel').value = q.get('bg'); }
@@ -194,16 +188,6 @@ app.ticker.add(() => {
   const dt = Math.min(0.05, (now - last) / 1000); last = now;
   const t = now / 1000;
   stepBlink(dt); stepGaze(dt, t); stepBrow(dt);
-  if (micOn && audio) {
-    const { an, data } = audio;
-    an.getByteTimeDomainData(data);
-    let s = 0; for (let i = 0; i < data.length; i++) { const v = (data[i] - 128) / 128; s += v * v; }
-    const rms = Math.sqrt(s / data.length);
-    const lvl = Math.min(1, Math.pow(rms * 4.2, 0.75));
-    $('meter').firstElementChild.style.width = (lvl * 100).toFixed(0) + '%';
-    lastMic = Math.max(lvl, 0.02);
-    try { core.setParameterValueById('ParamMouthOpenY', lastMic); } catch (e) {}
-  }
   acc += dt; frames++;
   if (acc > 0.5) { $('fps').textContent = (frames / acc).toFixed(0) + ' fps'; acc = 0; frames = 0; }
 });
