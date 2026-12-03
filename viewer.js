@@ -10,7 +10,7 @@ const app = new PIXI.Application({
   powerPreference: 'high-performance',
 });
 
-const model = await PIXI.live2d.Live2DModel.from('./model/cyangirl.model3.json?v=1796271462', { autoInteract: false });
+const model = await PIXI.live2d.Live2DModel.from('./model/cyangirl.model3.json?v=1796272190', { autoInteract: false });
 app.stage.addChild(model);
 window.__model = model;
 const core = model.internalModel.coreModel;
@@ -38,7 +38,7 @@ const S = {
   eyeManual: q.has('eyeOpen') ? +q.get('eyeOpen') : null,
   mouthManual: q.has('mouthOpen') ? +q.get('mouthOpen') : null,
   irisManual: q.has('irisX') ? +q.get('irisX') : null,
-  hairAmp: q.has('hair') ? +q.get('hair') : 0.7,
+  hairAmp: q.has('hair') ? +q.get('hair') : 1.0,
   auto: !still,
 };
 let micOn = false;
