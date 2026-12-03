@@ -27,7 +27,8 @@
       "textures/021_tex_15_eyebrow_l.png",
       "textures/022_tex_19_accessory.png",
       "textures/023_tex_16_eyebrow_r.png",
-      "textures/024_tex_17_accessory.png"
+      "textures/024_tex_17_accessory.png",
+      "textures/025_tex_30_static.png"
     ],
     "DisplayInfo": "cyangirl.cdi3.json",
     "Motions": {
