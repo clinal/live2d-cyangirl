@@ -52,11 +52,6 @@
       "Name": "ParamHairFront2"
     },
     {
-      "Id": "ParamHairFront3",
-      "GroupId": "",
-      "Name": "ParamHairFront3"
-    },
-    {
       "Id": "ParamHairBack",
       "GroupId": "Physics",
       "Name": "Hair Back"
@@ -205,31 +200,15 @@
       "Name": "Hair Front"
     },
     {
-      "Id": "00_accessory",
-      "Name": "Accessory"
-    },
-    {
       "Id": "15_eyebrow_l",
       "Name": "Eyebrow L"
-    },
-    {
-      "Id": "19_accessory",
-      "Name": "Accessory"
     },
     {
       "Id": "16_eyebrow_r",
       "Name": "Eyebrow R"
     },
     {
-      "Id": "17_accessory",
-      "Name": "Accessory"
-    },
-    {
       "Id": "25_static",
-      "Name": "Accessory"
-    },
-    {
-      "Id": "40_hand",
       "Name": "Accessory"
     }
   ]
