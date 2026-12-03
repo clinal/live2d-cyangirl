@@ -116,6 +116,10 @@
   ],
   "Parts": [
     {
+      "Id": "00_base",
+      "Name": "Torso"
+    },
+    {
       "Id": "01_hair_back",
       "Name": "Hair Back"
     },
@@ -216,11 +220,11 @@
       "Name": "Accessory"
     },
     {
-      "Id": "30_static",
+      "Id": "31_ornament",
       "Name": "Accessory"
     },
     {
-      "Id": "31_ornament",
+      "Id": "40_hand",
       "Name": "Accessory"
     }
   ]
