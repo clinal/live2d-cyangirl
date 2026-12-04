@@ -12,7 +12,12 @@ from pathlib import Path
 
 from psd_tools import PSDImage
 
-sys.path.insert(0, str(Path(os.environ.get("I2L_SRC", "i2l/src")).resolve()))
+_HERE = Path(__file__).resolve()
+# pipeline location: $I2L_SRC, else the kit root this script sits under, else the dev workspace
+for _cand in (os.environ.get("I2L_SRC"), str(_HERE.parents[1]), "i2l/src"):
+    if _cand and (Path(_cand) / "image2live2d").is_dir():
+        sys.path.insert(0, str(Path(_cand).resolve()))
+        break
 from image2live2d.core.decompose.sources import from_psd
 from image2live2d.irr.schema import SemanticRole as R
 from image2live2d.pipeline import rig_from_stack
